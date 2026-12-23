@@ -1,9 +1,28 @@
-.run/**
+# Android Build application files
+*.apk
+*.aab
+*.ap_
+
+# Android Files for the ART/Dalvik VM
+*.dex
+
+# Android Studio
+*.iml
+.idea/
+captures/
+.navigation/
+.externalNativeBuild/
+.cxx/
+*.hprof
 
 # API Tokens --> See Tokens
 
 # C extensions
 *.so
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
 
 # Code --> See VSCode / VSCodium
 
@@ -13,7 +32,6 @@
 # Distribution / packaging
 # See also \# Production build outputs & local caches
 .Python
-build/
 develop-eggs/
 dist/
 downloads/
@@ -31,13 +49,10 @@ share/python-wheels/
 *.egg
 MANIFEST
 
-# Compiled Java class files
-*.class
-
-# Compiled Python bytecode / byte-compiled / optimized / DLL files
-__pycache__/
-*.py[cod]
-*$py.class
+# Django stuff:
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
 
 # Editor files
 *.kate-swp*
@@ -48,6 +63,8 @@ __pycache__/
 
 # Environments
 .env
+.envrc
+.venv
 .venv*/
 env/
 venv/
@@ -55,30 +72,62 @@ ENV/
 env.bak/
 venv.bak/
 
-# Installer logs
-pip-log.txt
-pip-delete-this-directory.txt
+# Firebase
+firebase-config.json
 
-# JetBrains IDE
-.idea/
+# Flask stuff:
+instance/
+.webassets-cache
 
-# Keys
+# Generated files
+bin/
+gen/
+out/
+release/
+
+# Google Services (e.g. APIs or Firebase)
+google-services.json
+
+# Gradle
+.gradle/
+build/
+
+# IntelliJ
+*.iws
+/out/
+
+# IPython
+profile_default/
+ipython_config.py
+
+# Java Compiled class files
+*.class
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Keys / Keystore files
+# Uncomment the following line if you do not want to check your keystore files in.
 # See also \# Tokens
 # Specific Private Key Formats
 *.creds
 *.crt
+#*.jks
 *.key
 *.p12
 *.pem
 *.pkcs12
 *.pub
 
-## Explicit credential file names
+## Keys Explicit credential file names
 credentials.json
 secrets.*
 .secrets
 
-# Log files
+# Local configuration file (sdk path, etc)
+local.properties
+
+# Log Files
 logs
 *.log
 npm-debug.log*
@@ -88,17 +137,54 @@ pnpm-debug.log*
 lerna-debug.log*
 
 # Maven
-target/
-dist/
+#target/
+#dist/
 
 # MacOS crap
 .DS_Store
 
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
 # Node artifact files
 node_modules/
-dist/
+#dist/
 dist-ssr
 *.local
+
+# pdm
+#   Similar to Pipfile.lock, it is generally recommended to include pdm.lock in version control.
+#pdm.lock
+#   pdm stores project-wide configurations in .pdm.toml, but it is recommended to not include it
+#   in version control.
+#   https://pdm.fming.dev/latest/usage/project/#working-with-version-control
+.pdm.toml
+.pdm-python
+.pdm-build/
+
+# PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
+__pypackages__/
+
+# pyenv
+#   For a library or package, you might want to ignore these files since the code is
+#   intended to run in multiple environments; otherwise, check them in:
+# .python-version
+
+# pipenv
+#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
+#   However, in case of collaboration, if having platform-specific dependencies or dependencies
+#   having no cross-platform support, pipenv may install dependencies that don't work, or not
+#   install all needed dependencies.
+#Pipfile.lock
+
+# poetry
+#   Similar to Pipfile.lock, it is generally recommended to include poetry.lock in version control.
+#   This is especially recommended for binary packages to ensure reproducibility, and is more
+#   commonly ignored for libraries.
+#   https://python-poetry.org/docs/basic-usage/#commit-your-poetrylock-file-to-version-control
+#poetry.lock
 
 # Production build outputs & local caches
 .next/
@@ -106,32 +192,21 @@ dist-ssr
 .cache/
 .vite/
 .parcel-cache/
-out/
+#out/
 
-# Python caches
-__pycache__
-.pytest_cache
+# Proguard
+proguard/
 
-# Python / Poetry / Pipenv
-.pdm-plugins/
-.pdm-build/
-__pypackages__/
-.mypy_cache/
-.dmypy.json
-dmypy.json
-
-
-# Temp
-temp/
-temp*/
+# PyBuilder
+.pybuilder/
+target/
 
 # PyCharm
 #  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
 #  be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
 #  and can be added to the global gitignore or merged into this file.  For a more nuclear
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
-.idea/
-out.yaml
+#.idea/
 
 # PyInstaller
 #  Usually these files are written by a python script from a template
@@ -139,8 +214,41 @@ out.yaml
 *.manifest
 *.spec
 
+# Python Compiled bytecode / byte-compiled / optimized / DLL files
+__pycache__/
+.pytest_cache
+*.py[cod]
+*$py.class
+
+# Python Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Runtime Environments
+.run/**
+
+# SageMath parsed files
+*.sage.py
+
+# Scrapy stuff:
+.scrapy
+
+# Signing configurations
+signing-configs/
+
+# Sphinx documentation
+docs/_build/
+
+# Temp
+temp/
+temp*/
+
 # Tokens / API Tokens
 *.token
+
+# Translations
+*.mo
+*.pot
 
 # TypeScript
 *.tsbuildinfo
@@ -155,6 +263,9 @@ confs/.vscode-oss/extensions
 *.njsproj
 *.sln
 
+# VSCode / VSCodium
+# Backup and Workspace states
+*.code-workspace
 
 # Unit test / coverage reports
 htmlcov/
@@ -166,25 +277,13 @@ htmlcov/
 nosetests.xml
 coverage.xml
 *.cover
-cover/
 *.py,cover
 .hypothesis/
 .pytest_cache/
-TEST*.xml
-
-# Translations
-*.mo
-*.pot
-
-# VSCode / VSCodium
-# Backup and Workspace states
-*.code-workspace
+cover/
 
 # Windows OS crap
 Thumbs.db
 
 # YAML Config
 *.yaml
-
-
-
